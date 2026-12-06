@@ -132,8 +132,10 @@ in rec {
   }:
     python.withPackages packages;
 
+  inherit (import ./lsp.nix) mkPythonLsp;
+
   mkUvDevShell = import ./uv-dev-shell.nix {
-    inherit nixLib metaDevShell opencodeLspLib mkUvHelper;
+    inherit nixLib metaDevShell opencodeLspLib mkUvHelper mkPythonLsp;
   };
 
   mkUvDevShells = {
