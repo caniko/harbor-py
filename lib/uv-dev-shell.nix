@@ -3,6 +3,7 @@
   metaDevShell,
   opencodeLspLib,
   mkUvHelper,
+  mkPythonLsp ? (import ./lsp.nix).mkPythonLsp,
 }: {
   pkgs,
   timeZone ? "UTC",
@@ -32,7 +33,8 @@
   # PATH so other editors (VS Code via direnv, Helix, Neovim) resolve the same
   # binaries. Listed explicitly: its full shell would add nixpkgs'
   # rust-analyzer and shadow a Rust toolchain's in a composed shell.
-  opencodeLspPackages = optionals opencodeLspEnabled [pkgs.basedpyright pkgs.ruff];
+  pythonLsp = mkPythonLsp {inherit pkgs;};
+  opencodeLspPackages = optionals opencodeLspEnabled [pythonLsp.basedpyright pythonLsp.ruff];
   expectedPython = nixLib.getExe python;
   scopedRuntime =
     if runtime != null
